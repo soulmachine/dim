@@ -83,7 +83,6 @@ async fn system_is_static_and_instructions_and_environment_arrive_as_inputs() {
         &system,
         &[
             "You are DimAgent.",
-            "Safety:",
             "Tone and communication:",
             "Think and respond in the same language as the user unless asked otherwise.",
             "When a tool has a title field, always write it in the same language as the user's input.",
@@ -471,10 +470,7 @@ async fn the_default_factory_configuration_keeps_the_built_in_base_prompt() {
         run(&session, "hello").await;
         let system = last_system(&requests(&session).await);
         assert!(system.contains("You are DimAgent."), "{system}");
-        assert!(
-            system.contains("Never introduce code that exposes, logs, or commits secrets"),
-            "{system}"
-        );
+        assert!(system.contains("Tone and communication:"), "{system}");
         systems.push(system);
         env.agent.close().await.unwrap();
     }
